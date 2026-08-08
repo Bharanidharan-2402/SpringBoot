@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+
+<center>
+  <button onclick="getStudent()">Show Students</button>
+</center>
+<br>
+<center>
+    
+    <label>Enter Roll Number</label>
+    <input type="number" name="roll">
+
+    <button onclick="getStudent(roll)">Search</button>
+
+</form>
+</center>
+<center>
+<table border="1" cellpadding="10">
+  <thead>
+    <tr>
+      <th>Roll Number</th>
+      <th>Name</th>
+      <th>Age</th>
+       <th>Department</th>
+    </tr>
+  </thead>
+  <tbody id="studentTable">
+  </tbody>
+</table>
+<a href="register.html">Register</a>
+</center>
+
+<script>
+function getStudent() {
+    fetch("http://localhost:8080/students")
+        .then(response => response.json())
+        .then(data => {
+            let table = document.getElementById("studentTable");
+            table.innerHTML = "";
+
+            data.forEach(student => {
+                let row = `
+                  <tr>
+                    <td>${student.roll}</td>
+                    <td>${student.name}</td>
+                    <td>${student.age}</td>
+                     <td>${student.department}</td>
+                  </tr>
+                `;
+                table.innerHTML += row;
+            });
+        });
+}
+function getStudent() {
+    fetch("http://localhost:8080/students")
+        .then(response => response.json())
+        .then(data => {
+            let table = document.getElementById("studentTable");
+            table.innerHTML = "";
+
+            data.forEach(student => {
+                let row = `
+                  <tr>
+                    <td>${student.roll}</td>
+                    <td>${student.name}</td>
+                    <td>${student.age}</td>
+                     <td>${student.department}</td>
+                  </tr>
+                `;
+                table.innerHTML += row;
+            });
+        });
+}
+</script>
+
+</body>
+</html>
